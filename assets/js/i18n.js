@@ -277,7 +277,9 @@ window.I18N = {
     course_prog_both: "15 ta modul PRO guruhga ham, INDIVIDUAL dasturga ham kiradi.",
     bot_rate: "≈ ${usd} · Markaziy bank kursi: {rate} so‘m ({date})",
     course_pay: "To‘lov shartnomada belgilangan tartibda oldindan amalga oshiriladi.",
-    metrika_note: "Sayt tashrif statistikasi uchun Yandex Metrika’dan foydalanadi."
+    metrika_note: "Sayt tashrif statistikasi uchun Yandex Metrika’dan foydalanadi.",
+    nav_platform: "Platforma",
+    nav_platform_long: "Platformaga kirish"
   },
   ru: {
     nav_stats: "Результаты",
@@ -556,7 +558,9 @@ window.I18N = {
     course_prog_both: "Все 15 модулей входят и в PRO группу, и в INDIVIDUAL программу.",
     bot_rate: "≈ ${usd} · курс ЦБ: {rate} сум ({date})",
     course_pay: "Оплата вносится заранее в порядке, установленном договором.",
-    metrika_note: "Сайт использует Яндекс Метрику для статистики посещений."
+    metrika_note: "Сайт использует Яндекс Метрику для статистики посещений.",
+    nav_platform: "Платформа",
+    nav_platform_long: "Войти в платформу"
   },
   en: {
     nav_stats: "Results",
@@ -835,6 +839,8 @@ window.I18N = {
     course_prog_both: "All 15 modules are included in both the PRO group and the INDIVIDUAL program.",
     bot_rate: "≈ ${usd} · Central Bank rate: {rate} UZS ({date})",
     course_pay: "Payment is made in advance, as set out in the contract.",
-    metrika_note: "This site uses Yandex Metrica for visit statistics."
+    metrika_note: "This site uses Yandex Metrica for visit statistics.",
+    nav_platform: "Platform",
+    nav_platform_long: "Open the platform"
   }
 };

@@ -55,6 +55,7 @@
     <symbol id="i-file-check-2" viewBox="0 0 24 24"><path d="M10.5 22H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v6"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="m14 20 2 2 4-4"/></symbol>
     <symbol id="i-gift" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/><path d="M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5"/><rect x="3" y="7" width="18" height="4" rx="1"/></symbol>
     <symbol id="i-graduation-cap" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol>
+    <symbol id="i-log-in" viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/></symbol>
     <symbol id="i-help-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9 9.5a3 2.5 0 016 0c0 2-2 2-3 3.5"/><path d="M12 17h.01"/></symbol>
     <symbol id="i-instagram" viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></symbol>
     <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></symbol>
@@ -168,6 +169,12 @@
           <span data-i18n="header_channel_btn" class="whitespace-nowrap">Ochiq Kanal</span>
         </a>
 
+        <!-- Platformaga kirish (manzil config.js → platformUrl; bo'sh bo'lsa tugma ko'rinmaydi) -->
+        <a href="#" data-platform class="platform-btn hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-bold transition-all">
+          <svg class="icon w-3.5 h-3.5" aria-hidden="true"><use href="#i-log-in"/></svg>
+          <span data-i18n="nav_platform" class="whitespace-nowrap">Platforma</span>
+        </a>
+
         <!-- Main CTA Button -->
         <a href="#pricing" class="hidden sm:block relative group overflow-hidden px-3.5 py-1.5 rounded-lg bg-gradient-btn text-xs font-bold shadow-md shadow-[var(--glow-1)] hover:scale-[1.03] transition-all btn-shimmer">
           <span class="relative z-10 flex items-center gap-1 whitespace-nowrap">
@@ -237,6 +244,10 @@
           <span data-i18n="nav_faq">FAQ</span>
         </a>
         <div class="pt-3 flex flex-col gap-2">
+          <a href="#" data-platform class="platform-btn flex items-center justify-center gap-2 py-3 rounded-xl border font-bold text-sm">
+            <svg class="icon w-4 h-4" aria-hidden="true"><use href="#i-log-in"/></svg>
+            <span data-i18n="nav_platform_long">Platformaga kirish</span>
+          </a>
           <a href="#" data-link="channel" class="flex items-center justify-center gap-2 py-3 rounded-xl bg-white/10 text-white font-semibold text-sm">
             <svg class="icon w-4 h-4 text-[var(--accent-primary)]" aria-hidden="true"><use href="#i-send"/></svg>
             <span data-i18n="header_channel_btn">Ochiq Kanal</span>

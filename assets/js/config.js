@@ -20,6 +20,12 @@ window.SITE_CONFIG = {
     youtube:   ''    // YouTube uchun to'liq link yozing
   },
 
+  // Grafik platforma (faqat bot obunachilari uchun). Bo'sh bo'lsa "Platforma" tugmasi ko'rinmaydi.
+  // Platforma serverga chiqqanda: 'https://app.jmtrading.uz'
+  platformUrl: '',
+  // Faqat kompyuterda sinash uchun (sayt localhost'da ochilganda ishlatiladi)
+  platformUrlLocal: 'http://localhost:8080',
+
   // Ko'rsatkichlar. FAQAT isbotlay oladigan raqamlarni yozing.
   stats: {
     years: 4,

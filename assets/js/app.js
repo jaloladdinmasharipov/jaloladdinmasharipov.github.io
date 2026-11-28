@@ -129,6 +129,18 @@
     return HOST[name] + v.replace(/^@/, '');
   }
 
+  /* Platformaga kirish tugmalari: lokal sinovda platformUrlLocal, internetda config.platformUrl (bo'sh bo'lsa tugma olib tashlanadi) */
+  function applyPlatform() {
+    var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+    var url = String((local ? CFG.platformUrlLocal : CFG.platformUrl) || '').trim();
+    $$('[data-platform]').forEach(function (a) {
+      if (!url) { a.remove(); return; }
+      a.href = url;
+      a.target = '_blank';
+      a.rel = 'noopener';
+    });
+  }
+
   function applyLinks() {
     $$('[data-link]').forEach(function (a) {
       var name = a.dataset.link;
@@ -679,6 +691,7 @@
   Market.init();
   initAnimations();
   initMetrika();
+  applyPlatform();
   setInterval(renderSessions, 30000);
 
   var missing = ['channel', 'bot', 'admin'].filter(function (k) { return !baseUrl(k); });
