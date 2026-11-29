@@ -132,13 +132,27 @@
   /* Platformaga kirish tugmalari: lokal sinovda platformUrlLocal, internetda config.platformUrl (bo'sh bo'lsa tugma olib tashlanadi) */
   function applyPlatform() {
     var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
-    var url = String((local ? CFG.platformUrlLocal : CFG.platformUrl) || '').trim();
-    $$('[data-platform]').forEach(function (a) {
+    var url = String((local ? CFG.platformUrlLocal : CFG.platformUrl) || '').trim().replace(/\/+$/, '');
+    var btns = $$('[data-platform]');
+    btns.forEach(function (a) {
       if (!url) { a.remove(); return; }
-      a.href = url;
-      a.target = '_blank';
-      a.rel = 'noopener';
+      a.href = url + '/login';   // Telegram orqali kirish oynasi
     });
+    if (!url || !window.fetch) return;
+    // Platformaga avval kirgan bo'lsa tugma "Profil" bo'ladi va to'g'ridan-to'g'ri platformani ochadi
+    fetch(url + '/api/hello', { credentials: 'include' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d || !d.session) return;
+        btns.forEach(function (a) {
+          a.href = url + '/';
+          a.dataset.i18nLabel = 'nav_profile_long';
+          a.setAttribute('aria-label', t('nav_profile_long'));
+          var s = a.querySelector('[data-i18n]');
+          if (s) { s.dataset.i18n = s.dataset.i18n === 'nav_platform' ? 'nav_profile' : 'nav_profile_long'; s.innerHTML = t(s.dataset.i18n); }
+        });
+      })
+      .catch(function () { /* platforma ishlamasa tugma "Profilga kirish" bo'lib qoladi */ });
   }
 
   function applyLinks() {
