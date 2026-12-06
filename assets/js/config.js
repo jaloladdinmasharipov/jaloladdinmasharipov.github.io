@@ -21,8 +21,7 @@ window.SITE_CONFIG = {
   },
 
   // Grafik platforma (faqat bot obunachilari uchun). Bo'sh bo'lsa "Platforma" tugmasi ko'rinmaydi.
-  // Platforma serverga chiqqanda: 'https://app.jmtrading.uz'
-  platformUrl: '',
+  platformUrl: 'https://app.jmtrading.uz',
   // Faqat kompyuterda sinash uchun (sayt localhost'da ochilganda ishlatiladi)
   platformUrlLocal: 'http://localhost:8080',
 
