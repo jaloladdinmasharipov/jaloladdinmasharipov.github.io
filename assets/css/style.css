@@ -480,6 +480,8 @@ html.animations-ready .reveal.rd-4 { transition-delay: 360ms; }
 /* sarlavhada har qanday kenglikda ko'rinadi; telefonda faqat belgi (matnsiz) */
 header .platform-btn { display: flex; }
 @media (max-width: 479px) {
-  header .platform-btn { padding: 7px 8px; }
+  header .platform-btn { padding: 7px 8px; min-width: 38px; min-height: 38px; justify-content: center; }
   header .platform-btn span { display: none; }
+  /* mobil menyu ham <header> ichida: u yerdagi tugma yozuvi ko'rinib tursin */
+  #mobileMenu .platform-btn span { display: inline; }
 }

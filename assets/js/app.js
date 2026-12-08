@@ -272,8 +272,8 @@
     $('#outRiskAmount').textContent = money(riskUsd);
     $('#outLotSize').textContent = !ready ? '—' : (tooSmall ? '< 0.01' :
       lot.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })) + ' Lot';
-    $('#outRewardAmount').textContent = '+' + money(realRisk * 3);
-    $('#outRewardDesc').textContent = t('calc_tp_dyn', { n: Math.round(sl * 3) });
+    $('#outRewardAmount').textContent = '+' + money(realRisk * 2);
+    $('#outRewardDesc').textContent = t('calc_tp_dyn', { n: Math.round(sl * 2) });
     $('#outLotDesc').textContent = realRisk ? t('calc_real_risk', { v: money(realRisk) }) : '—';
     $('#calcNote').textContent = t(INSTRUMENTS[inst].note);
 
