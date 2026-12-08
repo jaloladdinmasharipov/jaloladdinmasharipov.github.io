@@ -78,6 +78,7 @@ window.SITE_CONFIG = {
   // Shogirdlar yutuqlari. Faqat egasi rozi bo'lgan sertifikatlarni qo'shing. Ro'yxat bo'sh bo'lsa bo'lim ko'rinmaydi.
   // type: payout (amount bilan) | evaluation | phase1 | phoenix | stellar.  Rasm: assets/img/students/<img>.webp va <img>-s.webp
   students: [
+    { img: 'wemastertrade-nuriya',     name: 'Nuriya Fayziyeva',      firm: 'WeMasterTrade', type: 'payout', date: '2026-12-08', amount: '$2,509.52', verify: 'https://wemastertrade.com/payout/' },
     { img: 'wemastertrade-umidbek',    name: 'Sotimboyevich Umidbek', firm: 'WeMasterTrade', type: 'payout', date: '2026-10-23', amount: '$1,654.32', verify: 'https://wemastertrade.com/payout/' },
     { img: 'wemastertrade-xursandbek', name: 'Xursandbek Latipov',    firm: 'WeMasterTrade', type: 'payout', date: '2026-09-08', amount: '$1,536.56', verify: 'https://wemastertrade.com/payout/' },
     { img: 'fundednext-kadambay',  name: 'Kadambay Djumaniyazov',  firm: 'FundedNext',  type: 'stellar',    date: '2026-02-13', verify: 'https://app.fundednext.com/trader/certificate/MTE3Nzc5OTAvOTRkZmI0NWI4YjVlZQ==' },
