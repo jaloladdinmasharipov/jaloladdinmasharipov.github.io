@@ -20,7 +20,7 @@
   var VARS = {
     years: CFG.stats.years,
     trial: CFG.pricing.trialDays,
-    disc3: pct(CFG.pricing.bot.m1 * 3, CFG.pricing.bot.m3),
+    disc3: saleOn() ? pct(CFG.pricing.sale.m1 * 3, CFG.pricing.sale.m3) : pct(CFG.pricing.bot.m1 * 3, CFG.pricing.bot.m3),
     brand: CFG.brand.first + ' ' + CFG.brand.second
   };
 
@@ -197,9 +197,24 @@
   var usd = CFG.pricing.usd;
   function group(n) { return String(n).replace(/\B(?=(\d{3})+$)/g, '\u00a0'); }
 
+  // Aksiya: config.js dagi sale oralig'ida maxsus narx (oddiy narx chizilgan holda yonida turadi)
+  function saleOn() {
+    var s = CFG.pricing.sale, n = Date.now();
+    return !!(s && n >= Date.parse(s.from) && n < Date.parse(s.until));
+  }
+
   function renderBotPrice() {
-    var price = CFG.pricing.bot[plan];
-    $('#botPriceDisplay').textContent = group(Math.round(price * usd.rate / 1000) * 1000);
+    var base = CFG.pricing.bot[plan];
+    var sale = saleOn() && CFG.pricing.sale[plan] < base ? CFG.pricing.sale[plan] : null;
+    var price = sale || base;
+    function som(x) { return group(Math.round(x * usd.rate / 1000) * 1000); }
+    $('#botPriceDisplay').textContent = som(price);
+    var old = $('#botOldPrice'), badge = $('#botSale');
+    old.hidden = badge.hidden = !sale;
+    if (sale) {
+      old.textContent = som(base);
+      badge.textContent = t('bot_sale', { until: CFG.pricing.sale.untilText, old: base, usd: sale });
+    }
     var parts = usd.rate.toFixed(2).split('.');
     $('#botRate').textContent = t('bot_rate', { usd: price, rate: group(parts[0]) + (lang === 'en' ? '.' : ',') + parts[1], date: usd.date });
   }

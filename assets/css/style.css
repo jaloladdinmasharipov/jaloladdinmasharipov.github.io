@@ -282,6 +282,9 @@ div:has(> [data-author-stat]):not(:has(> [data-author-stat]:not([hidden]))) { di
 .offer { padding: 28px 24px; min-width: 0; }
 .uzs-price { margin-top: 22px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; color: #94a3b8; font-size: 16px; }
 .uzs-price b { font: 800 34px/1.1 "JetBrains Mono", monospace; letter-spacing: -0.03em; word-spacing: -0.35em; color: #fff; white-space: nowrap; }
+.uzs-old { font: 600 18px/1.1 "JetBrains Mono", monospace; word-spacing: -0.35em; color: #64748b; white-space: nowrap; }
+.sale-badge { display: inline-block; margin-top: 16px; padding: 6px 11px; border-radius: 8px; background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.35); color: #fca5a5; font-size: 12.5px; font-weight: 700; line-height: 1.4; }
+.sale-badge[hidden], .uzs-old[hidden] { display: none; }
 .uzs-rate { margin-top: 4px; font-size: 12px; line-height: 1.45; color: #94a3b8; }
 .uzs-dur { margin-top: 6px; font-size: 14px; color: #94a3b8; }
 .offer-bonus { display: flex; gap: 10px; margin-top: 18px; padding: 13px 14px; border-radius: 14px; background: var(--badge-bg); color: var(--badge-text); font-size: 14px; font-weight: 600; line-height: 1.45; }

@@ -48,6 +48,9 @@ window.SITE_CONFIG = {
     // Zaxira kurs: sayt har kuni Markaziy bankdan o'zi oladi, ololmasa shuni ishlatadi
     usd:    { rate: 12002.93, date: '24.11.2026' },
     bot:    { m1: 89, m3: 210 },   // $, botdagi narx bilan bir xil bo'lsin. Chegirma foizi o'zi hisoblanadi
+    // Aksiya (botdagi sale_* sozlamalari bilan bir xil). from..until oralig'ida maxsus narx, keyin o'zi eski narxga qaytadi.
+    // Aksiya yo'q bo'lsa: sale: null
+    sale:   { m1: 60, m3: 145, from: '2026-12-09T22:00:00+05:00', until: '2026-12-11T00:00:00+05:00', untilText: '10.12.2026 23:59' },
     trialDays: 1,                  // botdagi bepul sinov kuni
     courses: { pro: 5500000, ind: 7990000 }   // so'mda: PRO guruh, INDIVIDUAL
   },
